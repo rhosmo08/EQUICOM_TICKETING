@@ -654,10 +654,209 @@ textarea.in { min-height: 140px; resize: vertical; }
   .badge, .chip, .btn { border: 1px solid CanvasText; }
   .step-dot, .tl-dot { border: 2px solid CanvasText; }
 }
+/* ---------- live calls: one dark call screen for both pages ---------- */
+.vc,.vc-in{--v-bg:#10151f;--v-red:#d92d3a;--v-grn:#1c8a4b;--v-btn:rgba(255,255,255,.18);color:#fff;font-family:inherit;box-sizing:border-box}
+.vc *,.vc-in *{box-sizing:border-box}
+.vc{position:fixed;inset:0;z-index:350;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#22304c 0,#141b29 55%,var(--v-bg) 100%);outline:0;user-select:none;-webkit-user-select:none}
+.vc [hidden]{display:none!important}
+.vc-r{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.vc.seen .vc-r{opacity:1}.vc.fit .vc-r{object-fit:contain;background:#000}
+.vc-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(8,11,18,.62),transparent 22%,transparent 66%,rgba(8,11,18,.72))}
+.vc-s{position:absolute;z-index:2;right:16px;bottom:calc(136px + env(safe-area-inset-bottom,0px));width:clamp(104px,18vw,232px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:#1d2535;border:1px solid rgba(255,255,255,.25);cursor:grab;touch-action:none}
+@media (min-width:761px){.vc-s{aspect-ratio:16/10}}
+.vc-s.mir{transform:scaleX(-1)}.vc-s.mv{cursor:grabbing}
+.vc-s.lf{right:auto;left:16px}.vc-s.tp{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px))}
+.vc.wait .vc-s{inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;z-index:0;filter:brightness(.5);cursor:default}
+.vc-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px}
+.vc-top b{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}.vc-t{font-size:14px;font-variant-numeric:tabular-nums}
+.vc.wait .vc-top b{visibility:hidden}
+.vc-i{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--v-btn);color:#fff;cursor:pointer}
+.vc-i svg{width:20px;height:20px}
+.vc-mid{position:absolute;z-index:1;left:0;right:0;top:46%;transform:translateY(-50%);display:grid;justify-items:center;gap:6px;padding:0 24px;text-align:center;pointer-events:none}
+.vc.seen .vc-mid{display:none}
+.vc-mid h2{margin:18px 0 0;font-size:26px;line-height:1.25;font-weight:600;color:#fff;overflow-wrap:anywhere}
+.vc-mid p{margin:0;max-width:44ch;font-size:16px;line-height:1.5;color:#e4e8f0}.vc-mid .vc-sub{font-size:14px}
+.vc-av{position:relative;width:116px;height:116px;border-radius:50%}
+.vc-av span{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2b4a80;font-size:38px;font-weight:600}
+.vc-av svg{width:48px;height:48px}
+.vc-av i{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.22);opacity:0}
+.vc.wait:not(.over) .vc-av i,.vc-in .vc-av i{animation:vcp 2.4s ease-out infinite}.vc-av i+i{animation-delay:1.2s!important}
+@keyframes vcp{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.vc-n{position:absolute;z-index:3;left:50%;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100vw - 32px));margin:0;padding:10px 16px;border-radius:12px;background:rgba(8,11,18,.88);color:#fff;font-size:14px;line-height:1.45;text-align:center}
+.vc-bar{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:clamp(12px,4vw,24px);padding:12px 12px calc(22px + env(safe-area-inset-bottom,0px))}
+.vc-c{display:grid;justify-items:center;align-content:start;gap:8px;width:72px;font-size:12.5px;line-height:1.25;text-align:center;color:#fff}
+.vc-b{display:grid;place-items:center;width:58px;height:58px;padding:0;border:0;border-radius:50%;background:var(--v-btn);color:#fff;cursor:pointer;transition:background .15s,transform .1s}
+.vc-b svg{width:25px;height:25px}.vc-b:hover,.vc-i:hover{background:rgba(255,255,255,.28)}.vc-b:active{transform:scale(.94)}
+.vc-b.off{background:#fff;color:#10151f}
+.vc-b.end{background:var(--v-red)}.vc-b.end:hover{background:#c02632}.vc-b.end svg{transform:rotate(135deg)}
+.vc-b.yes{background:var(--v-grn)}.vc-b.yes:hover{background:#17763f}
+.vc-w,.vc-play{min-height:48px;padding:0 26px;border:1px solid rgba(255,255,255,.5);border-radius:24px;background:rgba(16,21,31,.6);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.vc-w.pri,.vc-play{background:#fff;color:#10151f;border-color:#fff}
+.vc-play{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%)}
+.vc :focus-visible,.vc-in :focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+/* small window, so the page can be used during a call */
+.vc.mini{inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px)) auto;width:min(300px,calc(100vw - 32px));height:212px;border-radius:18px;box-shadow:0 16px 40px rgba(8,11,18,.45)}
+.vc.mini .vc-s,.vc.mini .vc-mid p,.vc.mini .vc-c span,.vc.mini [data-vc=flip],.vc.mini [data-vc=scr],.vc.mini .vc-n{display:none}
+.vc.mini .vc-c:has([data-vc=flip]),.vc.mini .vc-c:has([data-vc=scr]){display:none}
+.vc.mini .vc-top{padding:8px 8px 8px 14px}.vc.mini .vc-top b{font-size:14px;visibility:visible}.vc.mini .vc-mid h2{display:none}
+.vc.mini .vc-av{width:60px;height:60px}.vc.mini .vc-av span{font-size:20px}.vc.mini .vc-av svg{width:26px;height:26px}
+.vc.mini .vc-bar{gap:10px;padding:8px}.vc.mini .vc-c{width:44px}.vc.mini .vc-b{width:44px;height:44px}.vc.mini .vc-b svg{width:20px;height:20px}
+@media (max-width:760px){.vc.mini{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media (max-height:480px){.vc-mid{top:40%}.vc-av{width:64px;height:64px}.vc-av span{font-size:24px}.vc-mid h2{margin-top:6px;font-size:20px}.vc-bar{padding-bottom:10px}.vc-b{width:48px;height:48px}.vc-c{gap:4px}.vc-s{bottom:96px;width:120px}.vc-s.tp{bottom:auto}.vc-n{bottom:96px}}
+/* incoming call */
+.vc-in{position:fixed;z-index:340;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:348px;padding:20px;border-radius:22px;background:linear-gradient(#22304c,#151c2a);box-shadow:0 20px 50px rgba(8,11,18,.5)}
+.vc-who{display:flex;align-items:center;gap:16px}.vc-in .vc-av{flex:none;width:60px;height:60px}.vc-in .vc-av span{font-size:21px}
+.vc-in h2{margin:0;font-size:18px;line-height:1.3;color:#fff;overflow-wrap:anywhere}.vc-in p{margin:2px 0 0;font-size:14px;line-height:1.45;color:#e4e8f0;overflow-wrap:anywhere}
+.vc-act{display:flex;justify-content:space-evenly;margin-top:20px}
+@media (min-width:761px){.vc-in .vc-av i{animation-name:vcps}}
+@keyframes vcps{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.24);opacity:0}}
+@media (max-width:760px){.vc-in{inset:0;width:auto;border-radius:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(72px + env(safe-area-inset-top,0px)) 24px calc(44px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 90% at 50% 0,#2b4069 0,#151d2d 60%,#10151f 100%)}
+ .vc-who{flex-direction:column;text-align:center;gap:26px}.vc-in .vc-av{width:124px;height:124px}.vc-in .vc-av span{font-size:40px}.vc-in h2{font-size:28px}.vc-in p{font-size:16px}.vc-in .vc-b{width:70px;height:70px}}
+@media (max-width:950px) and (max-height:480px){.vc-in{padding:20px 24px;overflow:auto}.vc-in .vc-av{width:60px;height:60px}.vc-in .vc-av span{font-size:21px}.vc-who{gap:10px}}
+@media (prefers-reduced-motion:reduce){.vc-av i{animation:none!important}.vc-b{transition:none}}
+@media print{.vc,.vc-in{display:none!important}}
+
+.c-acts { margin-top: var(--s-6); }
+.btn--call { background: #17713D; color: #fff; }
+.btn--call:hover { background: #125C31; }
+.btn[hidden] { display: none; }
+.c-more { margin-top: var(--s-5); border: 1px solid var(--cancelled-bd); border-radius: var(--r-2); padding: 0 var(--s-4); }
+.c-more summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-3); padding: var(--s-3) 0; min-height: 44px; align-items: center; cursor: pointer; font-size: var(--fs-15); list-style: none; }
+.c-more summary::-webkit-details-marker { display: none; }
+.c-more[open] { padding-bottom: var(--s-4); }
+.c-ch { color: var(--link); font-weight: 600; }
+@media (max-width: 480px) { .c-acts .btn { width: 100%; } }
 </style>
 </head>
 <body>
 <div id="app"></div><div id="mo"></div><div id="tt"></div>
+<script>
+/* ===== LIVE CALLS: call screen, ringing and the direct connection between two browsers (WebRTC) =====
+   The database only helps the two browsers find each other. Picture and sound go directly between them and are not recorded. */
+const VC=(()=>{
+const P={video:"<path d='M15 10l5.5-3v10L15 14M4 6h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'/>",mic:"<path d='M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3'/>",
+phone:"<path d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.900.300 1.800.600 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.500 2.700.600a2 2 0 0 1 1.900 2.200z'/>",
+flip:"<path d='M4 10a8 8 0 0 1 14-3l2 2M20 4v5h-5M20 14a8 8 0 0 1-14 3l-2-2M4 20v-5h5'/>",screen:"<path d='M3 4h18v12H3zM8 20h8M12 16v4M12 13V8M9.500 10L12 7.500 14.500 10'/>",min:"<path d='M4 14h6v6M20 10h-6V4M14 10l6-6M10 14l-6 6'/>",max:"<path d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/>",slash:"<path d='M3 3l18 18'/>"},
+ic=(n,off)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}${off?P.slash:""}</svg>`,
+h=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),sleep=ms=>new Promise(r=>setTimeout(r,ms)),
+ini=s=>String(s||"").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase(),
+clock=s=>(s>=3600?Math.floor(s/3600)+":":"")+String(Math.floor(s/60)%60).padStart(2,"0")+":"+String(s%60).padStart(2,"0"),
+phone=()=>matchMedia("(pointer:coarse)").matches;
+let K=null,box=null,O={behind:()=>{}};
+
+/* ---------- sounds, made here so there are no files to load ---------- */
+let ac=null,ringT=0;
+const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}},
+tone=(f,at,len,v)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+len-.05);g.gain.linearRampToValueAtTime(0,t+len);o.start(t);o.stop(t+len)},
+hush=()=>{clearInterval(ringT);ringT=0;if(navigator.vibrate)try{navigator.vibrate(0)}catch(e){}},
+sound=k=>{hush();if(!ac)return;const go=()=>{try{if(k==="in"){[659,784,988,784].forEach((f,i)=>tone(f,i*.18,.17,.16));[659,784,988,1319].forEach((f,i)=>tone(f,.9+i*.18,.17,.16));if(navigator.vibrate)navigator.vibrate([400,200,400])}else{tone(440,0,1.2,.05);tone(480,0,1.2,.05)}}catch(e){}};go();ringT=setInterval(go,k==="in"?2400:3200)},
+blip=up=>{hush();if(ac)try{tone(up?620:520,0,.12,.09);tone(up?830:390,.13,.16,.09)}catch(e){}};
+
+/* The first connection makes a browser check the video hardware, which can freeze the page for a few seconds. Asking this question does the same check in the background. */
+let wp=null;const warm=()=>wp||(wp=Promise.race([sleep(8000),(async()=>{try{await navigator.mediaCapabilities.encodingInfo({type:"webrtc",video:{contentType:"video/H264",width:640,height:480,bitrate:1e6,framerate:30}})}catch(e){}})()]));
+
+/* A steady timer that keeps working while the tab is in the background, so a call still rings. */
+const every=(ms,f)=>{try{const u=URL.createObjectURL(new Blob([`setInterval(()=>postMessage(0),${ms})`],{type:"text/javascript"})),w=new Worker(u);w.onmessage=f;w.onerror=()=>{w.terminate();setInterval(f,ms)}}catch(e){setInterval(f,ms)}};
+
+/* ---------- camera and microphone ---------- */
+const AUD={echoCancellation:true,noiseSuppression:true,autoGainControl:true},cam=face=>({facingMode:face,width:{ideal:1280},height:{ideal:720}}),gum=c=>navigator.mediaDevices.getUserMedia(c);
+async function media(k,video){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(Error("This page can’t use the microphone here. Open it with its https:// address."),{say:1});
+ const put=s=>{if(K!==k||k.over){s.getTracks().forEach(t=>t.stop());return}s.getTracks().forEach(t=>{k[t.kind==="audio"?"a":"v"]=t})};
+ if(video)try{put(await gum({audio:AUD,video:cam("user")}));return}catch(e){}
+ try{put(await gum({audio:AUD}));if(video)note(k,"Your camera isn’t available. The call continues with sound only.")}
+ catch(e){throw Object.assign(Error(e.name==="NotFoundError"?"No microphone was found. Connect one, then try again.":e.name==="NotReadableError"?"Another app is using your microphone. Close it, then try again.":"Your microphone is blocked. Allow it in the browser’s address bar, then try again."),{say:1})}}
+
+/* ---------- screen ---------- */
+const btn=(a,i,l,c)=>`<div class="vc-c"><button type="button" class="vc-b${c?" "+c:""}" data-vc="${a}" aria-label="${l}">${i}</button><span aria-hidden="true">${l}</span></div>`;
+function draw(k){shutBox();box=document.createElement("div");box.id="vc";box.className="vc full wait";box.tabIndex=-1;box.setAttribute("role","dialog");box.setAttribute("aria-label",(k.video?"Video":"Voice")+" call with "+k.name);
+ box.innerHTML=`<video class="vc-r" playsinline autoplay></video><div class="vc-shade" aria-hidden="true"></div><video class="vc-s" playsinline autoplay muted hidden aria-label="Your camera"></video>
+<div class="vc-top"><div><b>${h(k.name)}</b><span class="vc-t"></span></div><button type="button" class="vc-i" data-vc="min" aria-label="Make the call smaller">${ic("min")}</button></div>
+<div class="vc-mid"><div class="vc-av" aria-hidden="true"><i></i><i></i><span>${k.icon||h(ini(k.name))||ic("phone")}</span></div><h2>${h(k.name)}</h2><p class="vc-st" role="status"></p>${k.sub?`<p class="vc-sub">${h(k.sub)}</p>`:""}</div>
+<p class="vc-n" role="status" hidden></p><div class="vc-bar">${btn("mic","","Mute")}${btn("cam","","Camera off")}${phone()?btn("flip",ic("flip"),"Flip camera"):navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia?btn("scr",ic("screen"),"Share screen"):""}${btn("end",ic("phone"),"End call","end")}</div>`;
+ box.addEventListener("click",press);document.body.appendChild(box);drag(box.querySelector(".vc-s"));k.rs=new MediaStream();q(".vc-r").srcObject=k.rs;O.behind(true);box.focus({preventScroll:true});paint(k)}
+const q=s=>box&&box.querySelector(s),shutBox=()=>{if(box){box.remove();box=null;O.behind(false)}},
+say=(k,t)=>{if(K===k&&q(".vc-st")&&q(".vc-st").textContent!==t)q(".vc-st").textContent=t},
+note=(k,t)=>{const n=q(".vc-n");if(K!==k||!n)return;n.textContent=t;n.hidden=!t;clearTimeout(k.nt);if(t)k.nt=setTimeout(()=>{n.hidden=true},6000)};
+function paint(k){if(K!==k||!box)return;const own=k.scr||(k.v&&k.v.readyState==="live"?k.v:null),s=q(".vc-s"),there=k.live&&k.peer.vid;
+ box.classList.toggle("wait",!k.live);box.classList.toggle("seen",!!there);box.classList.toggle("fit",!!k.peer.scr);
+ if((s.srcObject&&s.srcObject.getVideoTracks()[0])!==(own||undefined)){s.srcObject=own?new MediaStream([own]):null;if(own)s.play().catch(()=>{})}
+ s.hidden=!own;s.classList.toggle("mir",!!own&&!k.scr&&k.face==="user");
+ const set=(a,on,icon,l)=>{const b=q(`[data-vc=${a}]`);if(!b)return;b.innerHTML=icon;b.classList.toggle("off",on);b.setAttribute("aria-label",l);b.nextElementSibling.textContent=l};
+ set("mic",!k.mic,ic("mic",!k.mic),k.mic?"Mute":"Unmute");set("cam",!k.v,ic("video",!k.v),k.v?"Camera off":"Camera on");set("scr",!!k.scr,ic("screen"),k.scr?"Stop sharing":"Share screen");
+ const f=q("[data-vc=flip]");if(f)f.parentNode.hidden=!k.v;
+ q(".vc-t").textContent=k.live?(k.lost?"Reconnecting…":clock(Math.floor((Date.now()-k.t0)/1000))+(k.peer.mic===false?" · Muted":"")):"";
+ if(k.live)say(k,k.lost?"Reconnecting…":k.peer.vid?"":k.peer.mic===false?"Camera off · Muted":"Camera off")}
+function drag(el){let st=null;el.addEventListener("pointerdown",e=>{if(box.classList.contains("wait")||box.classList.contains("mini"))return;const r=el.getBoundingClientRect();st={x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height};el.setPointerCapture(e.pointerId);el.classList.add("mv")});
+ el.addEventListener("pointermove",e=>{if(!st)return;const W=innerWidth,H=innerHeight;el.style.cssText=`left:${Math.max(8,Math.min(W-st.w-8,e.clientX-st.x))}px;top:${Math.max(8,Math.min(H-st.h-8,e.clientY-st.y))}px;right:auto;bottom:auto`});
+ const up=()=>{if(!st)return;const r=el.getBoundingClientRect(),L=r.left+r.width/2<innerWidth/2,T=r.top+r.height/2<innerHeight/2;st=null;el.classList.remove("mv");el.style.cssText="";el.classList.toggle("lf",L);el.classList.toggle("tp",T)};
+ el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
+const size=mini=>{if(!box)return;box.classList.toggle("mini",mini);box.classList.toggle("full",!mini);const b=q("[data-vc=min]");b.innerHTML=ic(mini?"max":"min");b.setAttribute("aria-label",mini?"Make the call bigger":"Make the call smaller");O.behind(!mini);if(!mini)box.focus({preventScroll:true})};
+
+async function press(e){const b=e.target.closest("[data-vc]"),k=K,a=b&&b.dataset.vc;if(!b)return;
+ if(a==="close")return close();if(a==="again"){const f=k&&k.again;close();return f&&f()}if(a==="play"){b.remove();return q(".vc-r").play().catch(()=>{})}
+ if(!k||k.over)return;if(a==="min")return size(box.classList.contains("full"));
+ if(a==="end")return finish(k,k.live||k.side==="a"?"done":"cancelled",1);
+ if(a==="mic"){k.mic=!k.mic;if(k.a)k.a.enabled=k.mic;tell(k);return paint(k)}
+ if(k.busy)return;k.busy=1;try{
+  if(a==="cam"){if(k.v){const t=k.v;k.v=null;if(!k.scr)await swap(k,null);t.stop()}else{const t=(await gum({video:cam(k.face)})).getVideoTracks()[0];if(k.over)return t.stop();k.v=t;if(!k.scr)await swap(k,t)}}
+  if(a==="flip"&&k.v){const f=k.face==="user"?"environment":"user";k.v.stop();let t;try{t=(await gum({video:cam(f)})).getVideoTracks()[0];k.face=f}catch(x){t=(await gum({video:cam(k.face)})).getVideoTracks()[0]}if(k.over)return t.stop();k.v=t;if(!k.scr)await swap(k,t)}
+  if(a==="scr"){if(k.scr)await unshare(k);else{const t=(await navigator.mediaDevices.getDisplayMedia({video:true})).getVideoTracks()[0];if(k.over)return t.stop();k.scr=t;t.onended=()=>unshare(k);await swap(k,t)}}
+ }catch(x){if(a==="cam"||a==="flip")note(k,"Your camera isn’t available. Check that it is allowed and not used by another app.");else if(x.name!=="NotAllowedError")note(k,"Your screen can’t be shared on this device.")}finally{k.busy=0;tell(k);paint(k)}}
+const swap=async(k,t)=>{if(k.vs)await k.vs.replaceTrack(t)},unshare=async k=>{const t=k.scr;if(!t)return;k.scr=null;t.onended=null;t.stop();if(!k.over){await swap(k,k.v||null).catch(()=>{});tell(k);paint(k)}},
+tell=k=>{if(k.dc&&k.dc.readyState==="open")try{k.dc.send(JSON.stringify({vid:!!(k.v||k.scr),scr:!!k.scr,mic:k.mic}))}catch(e){}};
+
+/* ---------- connection ---------- */
+function link(k,ice){const pc=k.pc=new RTCPeerConnection({iceServers:ice||[]});k.dc=pc.createDataChannel("state",{negotiated:true,id:1});k.dc.onopen=()=>tell(k);
+ k.dc.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.bye)return finish(k,"done");k.peer={vid:!!m.vid,scr:!!m.scr,mic:m.mic!==false};paint(k)};
+ pc.ontrack=e=>{k.rs.addTrack(e.track);const v=q(".vc-r");if(v&&K===k)v.play().catch(()=>{if(!q("[data-vc=play]")&&box)box.insertAdjacentHTML("beforeend",'<button type="button" class="vc-play" data-vc="play">Tap to hear the call</button>')})};
+ pc.onconnectionstatechange=()=>{if(k.over)return;const s=pc.connectionState;if(s==="connected"){k.lost=0;if(!k.live){k.live=1;k.t0=Date.now();blip(true);awake(k)}tell(k)}else if((s==="disconnected"||s==="failed")&&!k.lost)k.lost=Date.now();paint(k)};return pc}
+/* Waits until this browser knows how it can be reached, but never long. */
+const gather=pc=>new Promise(r=>{const end=()=>{clearTimeout(t);pc.removeEventListener("icecandidate",c);r(pc.localDescription.sdp)};let t=setTimeout(end,3000);const c=e=>{if(!e.candidate)return end();if(/ typ (srflx|relay) /.test(e.candidate.candidate)){clearTimeout(t);t=setTimeout(end,700)}};if(pc.iceGatheringState==="complete")return end();pc.addEventListener("icecandidate",c)});
+const offer=async(k,again)=>{const d=await k.pc.createOffer(again?{iceRestart:true}:undefined);await k.pc.setLocalDescription(d);return gather(k.pc)};
+async function answer(k,sdp,n){k.have=n;await k.pc.setRemoteDescription({type:"offer",sdp});for(const t of k.pc.getTransceivers()){const kind=t.receiver.track.kind;t.direction="sendrecv";if(kind==="video")k.vs=t.sender;await t.sender.replaceTrack(kind==="audio"?k.a||null:k.scr||k.v||null)}
+ await k.pc.setLocalDescription(await k.pc.createAnswer());k.send={sdp:await gather(k.pc),n}}
+async function awake(k){try{k.wl=await navigator.wakeLock.request("screen")}catch(e){}}
+
+async function talk(k){while(K===k&&!k.over){const x=k.send,was=Date.now();try{const r=await k.T.poll({have:k.have,...(x||{})});if(k.send===x)k.send=null;k.miss=0;if(K!==k||k.over)return;
+   if(r.state==="end")return finish(k,r.reason);
+   if(r.state==="on"&&!k.join){k.join=Date.now();hush();say(k,"Connecting…")}
+   if(r.sdp&&r.n>k.have){if(k.side==="a"){await answer(k,r.sdp,r.n);continue}if(r.n===k.n&&k.pc.signalingState==="have-local-offer"){k.have=r.n;await k.pc.setRemoteDescription({type:"answer",sdp:r.sdp})}}
+  }catch(e){if(k.over)return;k.miss=(k.miss||0)+1;if(!k.live&&k.miss>10)return finish(k,"lost",1)}
+  await sleep(Math.max(150,(k.live&&!k.lost?3000:k.join&&!k.live?400:850)-(Date.now()-was)))}}
+async function watch(k){while(K===k&&!k.over){await sleep(500);if(K!==k||k.over)return;const now=Date.now();
+  if(!k.join&&k.rang&&now-k.rang>45000)return finish(k,"missed",1);
+  if(k.join&&!k.live&&now-k.join>30000)return finish(k,"failed",1);
+  if(k.lost){if(now-k.lost>35000)return finish(k,"lost",1);
+   if(k.side==="c"&&k.join&&now-k.lost>(k.pc.connectionState==="failed"?0:2500)&&now-(k.re||0)>9000){k.re=now;try{if(k.pc.signalingState==="have-local-offer")await k.pc.setLocalDescription({type:"rollback"});k.n++;const s=await offer(k,1);k.send={sdp:s,n:k.n}}catch(e){}}}
+  paint(k)}}
+
+/* ---------- start, accept, finish ---------- */
+const fresh=o=>({mic:true,face:"user",peer:{vid:false,mic:true},have:0,n:1,...o});
+async function start(o){if(K&&!K.over)return;unlock();const k=K=fresh({side:"c",...o});draw(k);say(k,k.video?"Starting your camera…":"Starting your microphone…");
+ try{const[ice]=await Promise.all([k.T.ice(),media(k,k.video)]);if(K!==k||k.over)return;paint(k);say(k,"Calling…");const r=await k.T.ring();if(r.none)return finish(k,"none");if(K!==k||k.over){k.T.hang("",false).catch(()=>{});return}
+  k.rang=Date.now();k.join=0;say(k,"Ringing…");sound("out");talk(k);watch(k);await warm();if(k.over)return; /* ring first, then prepare the connection */
+  const pc=link(k,ice);pc.addTransceiver(k.a,{direction:"sendrecv"});k.vs=pc.addTransceiver(k.v||"video",{direction:"sendrecv"}).sender;
+  const s=await offer(k);if(!k.over)k.send={sdp:s,n:1}}catch(e){finish(k,"error",!!k.rang,e.say?e.message:"")}}
+async function accept(o){if(K&&!K.over)return;unlock();hush();const k=K=fresh({side:"a",...o});k.join=Date.now();draw(k);say(k,"Connecting…");
+ try{const[t]=await Promise.all([k.T.take(),media(k,k.video).catch(e=>{k.noMic=e.say?e.message:"Your microphone isn’t available."}),warm()]);k.took=1;if(K!==k||k.over){k.T.hang("",false).catch(()=>{});return}
+  if(k.noMic){k.mic=false;note(k,k.noMic+" The customer can’t hear you.")}paint(k);link(k,t.ice);if(t.sdp)await answer(k,t.sdp,t.n);talk(k);watch(k)}catch(e){finish(k,/TAKEN/.test(e.message)?"taken":"error",k.took,e.say?e.message:"")}}
+function finish(k,why,hang,msg){if(k.over)return;k.over=1;hush();const secs=k.live?Math.floor((Date.now()-k.t0)/1000):0;
+ if(hang&&k.T)k.T.hang(why==="missed"?"noanswer":why,false).catch(()=>{if(K===k&&box&&(why==="missed"||why==="failed")){const z=O.end(k,"lost",secs,"");q(".vc-mid h2").textContent=z[0];say(k,z[1])}});
+ try{if(k.dc&&k.dc.readyState==="open")k.dc.send('{"bye":1}')}catch(e){}
+ [k.a,k.v,k.scr].forEach(t=>{if(t){t.onended=null;t.stop()}});if(k.wl)k.wl.release().catch(()=>{});setTimeout(()=>{try{k.pc&&k.pc.close()}catch(e){}},250);
+ if(K!==k||!box)return;if(k.live||k.join)blip(false);const[t,d,again]=O.end(k,why,secs,msg);size(false);box.classList.remove("seen","fit");box.classList.add("wait","over");q(".vc-s").hidden=true;q(".vc-s").srcObject=null;q(".vc-r").srcObject=null;q(".vc-n").hidden=true;const pl=q("[data-vc=play]");if(pl)pl.remove();
+ q(".vc-mid h2").textContent=t;say(k,secs?"Lasted "+clock(secs)+(d?". "+d:""):d);q("[data-vc=min]").hidden=true;q(".vc-t").textContent="";
+ q(".vc-bar").innerHTML=(again?`<button type="button" class="vc-w" data-vc="again">Call again</button>`:"")+'<button type="button" class="vc-w pri" data-vc="close">Close</button>';q("[data-vc=close]").focus({preventScroll:true});
+ if(k.side==="a"&&/^(done|cancelled|taken)$/.test(why))setTimeout(()=>{if(K===k)close()},3500);if(O.ended)O.ended(k,why)}
+const close=()=>{shutBox();K=null;if(O.closed)O.closed()};
+addEventListener("pagehide",()=>{if(K&&!K.over&&(K.rang||K.took))K.T.hang("",true)});
+addEventListener("beforeunload",e=>{if(K&&!K.over&&K.live){e.preventDefault();e.returnValue=""}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&K&&K.live&&!K.over)awake(K)});
+/* A new call matters more than the last call's result. */
+const clear=()=>{if(K&&K.over)close()};
+return{start,accept,every,warm,clear,sound,hush,unlock,ic,ini,h,setup:o=>{O={...O,...o}},get busy(){return!!(K&&!K.over)},get full(){return!!(box&&box.classList.contains("full"))}}
+})();
+</script>
 <script>
 (()=>{"use strict";
 /* ---------- Config (edit here) ---------- */
@@ -701,8 +900,8 @@ async call(p){await wait(300);const c=S.get("ec_calls",[]);c.unshift({id:"C"+Dat
    the database never returns anyone else's. */
 const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,"0")).join(""),
 pkey=()=>{let k=S.get("ec_key",null);if(typeof k!=="string"||k.length<32){k=rnd();S.set("ec_key",k)}return k},
-sb=async(fn,b)=>{let r;try{r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_key:pkey(),...b}),signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined})}catch(e){throw new Error("network")}
-const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error(j&&j.message||"HTTP "+r.status),{say:r.status===400&&j&&j.code==="P0001",changed:j&&j.message==="CHANGED"?1:0});return j},
+sb=async(fn,b,last)=>{let r;try{r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_key:pkey(),...b}),keepalive:!!last,signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined})}catch(e){throw new Error("network")}
+const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error(j&&j.message||"HTTP "+r.status),{none:j&&j.code==="PGRST202",say:r.status===400&&j&&j.code==="P0001",changed:j&&j.message==="CHANGED"?1:0});return j},
 sum=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(16)},
 once=(k,b)=>{let n=S.get(k,null);if(!n){n=rnd().slice(0,24);S.set(k,n)}return n+"-"+sum(JSON.stringify(b))}; /* sending the same form twice, for example after a lost connection, makes one ticket */
 let LAST=null,lastAt=0,okAt=0,bad=0,stq=null;
@@ -757,9 +956,9 @@ ticketRow=(x,a)=>{const la=x.log[x.log.length-1].at;return`<button class="trow" 
 /* ---------- IT support availability: staff press Available in the Service Desk; their entry in ec_avail counts for 2 minutes after its last refresh ---------- */
 const AV_TTL=120000;let AVN=null;
 const avLocal=()=>{try{const o=JSON.parse(localStorage.getItem("ec_avail")||"{}");return Object.values(o&&typeof o==="object"?o:{}).filter(v=>v&&Date.now()-v.at<AV_TTL).length}catch(e){return 0}},
-paintAv=()=>{document.querySelectorAll("[data-net]").forEach(el=>{const t=!okAt?(bad?"No connection. Trying again…":""):(bad?"No connection. Last updated ":"Connected · Updated ")+new Date(okAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),c="av-s "+(bad?"off":"on");if(el.className!==c)el.className=c;if(el.textContent!==t)el.textContent=t;el.hidden=!t});document.querySelectorAll("[data-av]").forEach(el=>{const u=AVN===null,t=u?"":AVN>1?AVN+" IT specialists are available now":AVN===1?"An IT specialist is available now":"No IT specialists available right now",c="av-s "+(u?"un":AVN>0?"on":"off");if(el.className!==c)el.className=c;if(el.textContent!==t)el.textContent=t;el.hidden=u});document.querySelectorAll("[data-avh]").forEach(el=>{el.hidden=AVN!==0})},
+paintAv=()=>{document.querySelectorAll("[data-net]").forEach(el=>{const t=!okAt?(bad?"No connection. Trying again…":""):(bad?"No connection. Last updated ":"Connected · Updated ")+new Date(okAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),c="av-s "+(bad?"off":"on");if(el.className!==c)el.className=c;if(el.textContent!==t)el.textContent=t;el.hidden=!t});document.querySelectorAll("[data-av]").forEach(el=>{const u=AVN===null,t=u?"":AVN>1?AVN+" IT specialists are available now":AVN===1?"An IT specialist is available now":"No IT specialists available right now",c="av-s "+(u?"un":AVN>0?"on":"off");if(el.className!==c)el.className=c;if(el.textContent!==t)el.textContent=t;el.hidden=u});document.querySelectorAll("[data-avh]").forEach(el=>{el.hidden=AVN!==0});paintLive()},
 avLoad=async()=>{if(DEMO){AVN=avLocal();return paintAv()}
-try{const x=await state();AVN=+x.count||0}catch(e){AVN=null;return paintAv()}paintAv();if(!agreed||!drawn)return;
+try{const x=await state();AVN=+x.count||0;if(LIVE!==false&&cur()==="call")try{const v=await sb("eq_portal_ice",{});LIVE=true;AVN=+v.free||0}catch(z){if(z.none)LIVE=false}}catch(e){AVN=null;return paintAv()}paintAv();if(!agreed||!drawn)return;
 /* support changed something since this page was drawn */
 const t=JSON.stringify(LAST.tickets),c=JSON.stringify(LAST.calls);
 if(t!==drawn.t){drawn.t=t;lc=null;if(["home","track"].includes(cur()))render();else{TK=LAST.tickets;paintBell()}}
@@ -770,7 +969,7 @@ async function home(){
 const t=(await API.list()).slice().sort((a,b)=>b.created.localeCompare(a.created)),c=s=>t.filter(x=>x.status===s).length,
 way=(i,h,p,v,x)=>`<button class="way" data-a="nav" data-v="${v}"><span class="way-ico">${ic(i,22)}</span><span><span class="way-title">${h}</span><span class="way-text">${p}</span>${x||""}</span><span class="way-go" aria-hidden="true">${ic("next",18)}</span></button>`;
 return hdr("Overview")+mainOpen("w--wide")+pageHead(`${greet()}${first()?", "+esc(first()):""}`,"How can we help you today?")+`
-<div class="start"><section class="start-main" aria-labelledby="st-h"><h2 class="start-title" id="st-h">Something not working?</h2><p class="start-text">Tell us what’s wrong and we’ll send it to the IT team.</p><button class="btn btn--gold" data-a="nav" data-v="create">Create a ticket</button></section><div class="start-more">${way("cam","Request a video call","Ask an IT specialist to call you back.","call",'<span class="av-s" data-av></span>')}${way("search","Find a ticket","Look one up by number or by words.","track")}</div></div>
+<div class="start"><section class="start-main" aria-labelledby="st-h"><h2 class="start-title" id="st-h">Something not working?</h2><p class="start-text">Tell us what’s wrong and we’ll send it to the IT team.</p><button class="btn btn--gold" data-a="nav" data-v="create">Create a ticket</button></section><div class="start-more">${way("cam",DEMO?"Request a video call":"Call IT support",DEMO?"Ask an IT specialist to call you back.":"Talk by video or voice, or ask for a call back.","call",'<span class="av-s" data-av></span>')}${way("search","Find a ticket","Look one up by number or by words.","track")}</div></div>
 <div class="home-grid"><section class="card requests" aria-labelledby="rq-h"><div class="card-head"><h2 class="card-title" id="rq-h">Your requests</h2><button class="link" data-a="nav" data-v="track">View all tickets${ic("next",16)}</button></div><dl class="stats">${statTile("pending",c("pending"))}${statTile("ongoing",c("ongoing"))}${statTile("completed",c("completed"))}</dl>
 ${t.length?`<div class="tlist">${t.slice(0,5).map(x=>ticketRow(x,"trk")).join("")}</div>`:emptyState("list","You haven’t created a ticket yet. When you do, its progress shows here.")}</section>
 <aside class="card support" aria-labelledby="sp-h"><h2 class="support-title" id="sp-h">Support hours</h2><div class="support-hours">${ic("clock",20)}<div><b>${nbsp(esc(SUPPORT.hours))}</b><span>${esc(SUPPORT.tz)}</span></div></div><button class="btn btn--secondary btn--block" data-a="nav" data-v="kb">${ic("book",18)}Knowledge base</button></aside></div></main>`}
@@ -825,17 +1024,27 @@ ${DEMO&&SEED&&(k.status==="pending"||k.status==="ongoing")?`<button class="btn b
 
 const myCalls=()=>{if(!DEMO)return LAST?LAST.calls:[];const a=S.get("ec_calls",[]);return Array.isArray(a)?a.filter(c=>c&&c.owner&&c.owner===cid()).slice(0,5):[]},
 reqList=()=>`<div id="cq">${myCalls().length?`<section class="card reqs" aria-labelledby="cq-h"><h2 class="card-title" id="cq-h">Your call requests</h2><ul class="reqs-list">${myCalls().map(c=>{const z=CST[c.status]||CST.waiting;return`<li class="reqs-row"><span>Requested ${stamp(c.at)}</span><span class="badge badge--${CST[c.status]?c.status:"waiting"}">${ic(z[1],14)}${z[0]}</span></li>`}).join("")}</ul></section>`:""}</div>`;
+/* ---------- Live calls on the customer page ---------- */
+let LIVE=null;const callNow=()=>!DEMO&&LIVE&&AVN>0,
+paintLive=()=>{if(DEMO)return;const on=callNow(),d=$("[data-cd]");if(on&&cur()==="call")VC.warm();document.querySelectorAll("[data-lv]").forEach(b=>{if(b.hidden===on)b.hidden=!on;b.disabled=!on});
+if(d){const t=on?"Tap a button and every available IT specialist’s screen rings. If no one answers, we’ll save a call-back request for you.":LIVE?"No one can take a live call right now. Leave your details and an IT specialist will call you back.":"Leave your details and an IT specialist will call you.";if(d.textContent!==t)d.textContent=t}
+const r=$("#rb");if(r){r.className="btn "+(on?"btn--secondary":"btn--primary")}},
+liveCall=(how,b)=>{let id="";VC.start({name:"IT specialist",icon:ic("headset",48),video:how==="video",again:()=>liveCall(how,b),T:{ice:async()=>(await sb("eq_portal_ice",{})).ice,
+ring:async()=>{S.put("ec_key",pkey());const r=await sb("eq_portal_ring",{p_call:{...b,kind:how},p_offer:null});id=r.id||"";return r},
+poll:a=>sb("eq_portal_live",{p_id:id,p_have:a.have,...(a.sdp?{p_offer:a.sdp,p_n:a.n}:{})}),hang:(why,last)=>id?sb("eq_portal_hang",{p_id:id,p_why:why||null},last):Promise.resolve()}})};
+if(!DEMO){const SAVED="We saved a call-back request. An IT specialist will call you on your mobile number.",END={done:["Call ended","",false],cancelled:["Call cancelled","You can call again, or close this and request a call back.",true],missed:["No one could answer",SAVED,true],declined:["No one could answer",SAVED,true],none:["All IT specialists are busy","Try again in a few minutes, or close this and request a call back.",true],failed:["The call couldn’t connect","Your network may block live calls. "+SAVED,true],lost:["The connection was lost","Check your internet connection, then call again.",true]};
+VC.setup({behind:on=>{app.inert=on;$("#mo").inert=on},end:(k,why,s,m)=>END[why]||["The call couldn’t start",m&&m!=="network"?m:"Check your internet connection, then try again.",true],ended:()=>{setTimeout(()=>{lastAt=0;avLoad()},500)},closed:()=>{const b=$("[data-lv]:not([hidden])")||$("#rb");if(b)b.focus({preventScroll:true})}})}
 function callV(){
 const s=call.s;
-if(s==="form"){const p=prof();return hdr("Video support")+mainOpen()+pageHead("Video support","Ask an IT specialist to call you back.")+`<form class="card" data-s="call" novalidate><h2 class="card-title">Request a call</h2><p class="card-desc">Leave your details and an IT specialist will call you. Video isn’t connected on this page yet.</p>
+if(s==="form"){const p=prof();return hdr("Video support")+mainOpen()+pageHead("Video support",DEMO?"Ask an IT specialist to call you back.":"Talk to an IT specialist by video or voice, or ask for a call back.")+`<form class="card" data-s="call" novalidate><h2 class="card-title">${DEMO?"Request a call":"Call IT support"}</h2><p class="card-desc" data-cd>${!DEMO?"Leave your details and an IT specialist will call you.":"Leave your details and an IT specialist will call you. Video isn’t connected on this page yet."}</p>
 <div class="avail-box"><div class="av-s" data-av role="status" aria-live="polite"></div><p class="hint" data-avh hidden>You can still send a request. It will wait for the next available IT specialist, who will call you back.</p></div>
-<div class="grid-2">${fl("c_name","Full name",0,`<input class="in" id="c_name" autocomplete="name" value="${esc(p.name||"")}">`,"","field--full")}
+${!DEMO&&p.mobile?`<details class="c-more" id="c_more"><summary><span>Calling as <b>${esc(p.name||"Guest")}</b>, +63 ${esc(p.mobile)}</span><span class="c-ch">Change details</span></summary>`:""}<div class="grid-2">${fl("c_name","Full name",0,`<input class="in" id="c_name" autocomplete="name" value="${esc(p.name||"")}">`,"","field--full")}
 ${fl("c_mobile","Mobile number",1,`<div class="input-group"><span class="input-addon">+63</span><input class="in" id="c_mobile" inputmode="numeric" autocomplete="tel-national" placeholder="9XX XXX XXXX" value="${esc(p.mobile||"")}"></div>`,"We’ll call you on this number.")}
 ${fl("c_email","Email address",0,`<input class="in" id="c_email" type="email" autocomplete="email" value="${esc(p.email||"")}">`)}
 ${fl("c_device",'Device model<span class="opt"> (optional)</span>',0,`<input class="in" id="c_device" maxlength="80" autocomplete="off" placeholder="For example, ThinkCentre M90a">`)}
-${fl("c_asset",'Property number<span class="opt"> (optional)</span>',0,`<input class="in id-input" id="c_asset" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="For example, GM0S7TVY">`,"Printed on the sticker on your device.")}</div>
-<div class="form-actions"><button class="btn btn--primary" id="rb" type="submit">Request call</button></div></form>${reqList()}</main>`}
-if(s==="sent")return hdr("Video support")+mainOpen("w--narrow")+`<div class="success"><span class="success-ico">${ic("ok",28)}</span><h1 class="page-title" id="pgh">Call request sent</h1><p class="page-desc">${AVN===null?"We couldn’t check whether an IT specialist is available.":"No IT specialist is available right now."} Your request is waiting for the next available IT specialist, who will call you on your mobile number.</p></div><div class="form-actions form-actions--center"><button class="btn btn--secondary" data-a="nav" data-v="home">Back to overview</button><button class="btn btn--primary" data-a="nav" data-v="create">Create a ticket</button></div>${reqList()}</main>`;
+${fl("c_asset",'Property number<span class="opt"> (optional)</span>',0,`<input class="in id-input" id="c_asset" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="For example, GM0S7TVY">`,"Printed on the sticker on your device.")}</div>${!DEMO&&p.mobile?"</details>":""}
+${DEMO?`<div class="form-actions"><button class="btn btn--primary" id="rb" type="submit">Request call</button></div>`:`<div class="form-actions c-acts"><button class="btn btn--call" type="submit" name="how" value="video" data-lv hidden disabled>${ic("cam",20)}Video call</button><button class="btn btn--primary" type="submit" name="how" value="voice" data-lv hidden disabled>${ic("phone",20)}Voice call</button><button class="btn btn--primary" id="rb" type="submit">Request a call back</button></div>`}</form>${reqList()}</main>`}
+if(s==="sent")return hdr("Video support")+mainOpen("w--narrow")+`<div class="success"><span class="success-ico">${ic("ok",28)}</span><h1 class="page-title" id="pgh">Call request sent</h1><p class="page-desc">${!DEMO&&AVN>0?"":AVN===null?"We couldn’t check whether an IT specialist is available.":"No IT specialist is available right now."} Your request is waiting for the next available IT specialist, who will call you on your mobile number.</p></div><div class="form-actions form-actions--center"><button class="btn btn--secondary" data-a="nav" data-v="home">Back to overview</button><button class="btn btn--primary" data-a="nav" data-v="create">Create a ticket</button></div>${reqList()}</main>`;
 if(s==="wait")return hdr("Video support")+mainOpen("w--narrow")+`<section class="card wait"><div class="spinner" aria-hidden="true"></div><h1 class="page-title page-title--sm" id="pgh">Your request was sent</h1><p class="page-desc">Opening a preview of the call screen. An IT specialist will call you on your mobile number.</p><button class="btn btn--secondary" data-a="endc">Close</button></section></main>`;
 return hdr("Video support")+mainOpen("w--list")+pageHead("Call screen preview")+`<div class="stage-flag">${ic("info",18)}<span>This is a preview. Video isn’t connected and no one can see or hear you. Your request was sent, and an IT specialist will call you on your mobile number.</span></div><section class="stage" aria-label="Call screen preview"><div class="stage-tiles"><div class="tile"><span class="avatar avatar--xl avatar--agent" aria-hidden="true">AG</span><span class="tile-name">Support agent (preview) <span id="ct">${clock()}</span></span></div><div class="tile"><span class="avatar avatar--xl" aria-hidden="true">${ini()}</span><span class="tile-name">You</span></div></div>
 <div class="controls"><button data-a="mic" class="${call.mic?"":"off"}" aria-pressed="${!call.mic}" aria-label="Mute microphone">${ic("mic",24)}${ic("micoff",24)}</button><button data-a="cam" class="${call.cam?"":"off"}" aria-pressed="${!call.cam}" aria-label="Turn off camera">${ic("cam",24)}${ic("camoff",24)}</button><button class="end" data-a="endc" aria-label="Close call preview">${ic("phone",24)}</button></div></section></main>`}
@@ -882,15 +1091,16 @@ qs="";openT(n)}
 /* An opened ticket gets its own history entry, so the browser or phone Back button returns to the list. */
 const openT=n=>{sel=n;if(cur()==="track"){history.pushState({t:n},"");render()}else go("track")};
 function startCall(){call.s="wait";render();tm.push(setTimeout(()=>{call.s="live";call.sec=0;render();tm.push(setInterval(()=>{call.sec++;const e=$("#ct");if(e)e.textContent=clock()},1000))},2800))}
-async function reqCall(){
+async function reqCall(how){
 const n=val("c_name"),m=mob(val("c_mobile")),em=val("c_email"),e={};
 if(!m)e.mobile="Enter your mobile number.";else if(!okMob(m))e.mobile="Enter a valid mobile number, for example 9XX XXX XXXX.";
 if(em&&!okMail(em))e.email="Enter a valid email address.";
-setErr("c_",e,["mobile","email"]);
+setErr("c_",e,["mobile","email"]);if((e.mobile||e.email)&&$("#c_more"))$("#c_more").open=true;
 if(e.mobile){$("#c_mobile").focus();return}if(e.email){$("#c_email").focus();return}
 if(!navigator.onLine){toast("You’re offline. Reconnect to request a call.");return}
+if(how&&callNow()){const b={name:n,mobile:m,email:em,device:val("c_device"),asset:val("c_asset")};S.set("ec_prof",{...prof(),name:n||prof().name||"",mobile:m,email:em||prof().email||""});return liveCall(how,b)}
 $("#rb").disabled=true;
-try{await API.call({name:n,mobile:m,email:em,device:val("c_device"),asset:val("c_asset")});S.set("ec_prof",{...prof(),name:n||prof().name||"",mobile:m,email:em||prof().email||""});await avLoad();if(AVN>0)startCall();else{call.s="sent";render()}}
+try{await API.call({name:n,mobile:m,email:em,device:val("c_device"),asset:val("c_asset")});S.set("ec_prof",{...prof(),name:n||prof().name||"",mobile:m,email:em||prof().email||""});await avLoad();if(DEMO&&AVN>0)startCall();else{call.s="sent";render()}}
 catch(x){toast(x.storage?NOSAVE:x.say?x.message:"The call request didn’t go through. Try again.");$("#rb").disabled=false}}
 
 const A={
@@ -949,7 +1159,7 @@ rv=v;document.title=(sel?tid(sel):v==="create"&&doneNo?"Ticket created":TITLE[v]
 const key=v+(sel||"")+(v==="create"&&doneNo?"#done":"")+(v==="call"?call.s:"");if(lv!==key){scrollTo(0,0);if(lv&&agreed)mainFocus();lv=key}else if(fk)refocus(fk);rcs=call.s}
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b)});
-app.addEventListener("submit",e=>{e.preventDefault();const s=e.target.dataset.s;if(s==="submit")submit();else if(s==="find")find();else if(s==="call")reqCall()});
+app.addEventListener("submit",e=>{e.preventDefault();const s=e.target.dataset.s;if(s==="submit")submit();else if(s==="find")find();else if(s==="call")reqCall(e.submitter&&e.submitter.value)});
 document.addEventListener("click",e=>{const n=$("#nf");if(n&&!n.hidden&&!e.target.closest(".bw"))n.hidden=true});
 document.addEventListener("keydown",e=>{if(e.target.id==="gq"&&e.key==="Enter"){qs=e.target.value.trim();sel=null;go("track")}if(e.key==="Escape"){const n=$("#nf");if(n&&!n.hidden){n.hidden=true;const b=$("[data-a=bell]");if(b)b.focus()}}});
 /* Another tab (usually the Service Desk) changed something: lists redraw, and every other page keeps its form and only refreshes the bell. */

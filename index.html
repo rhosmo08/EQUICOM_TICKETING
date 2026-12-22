@@ -705,8 +705,8 @@ sb=async(fn,b)=>{let r;try{r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST
 const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error(j&&j.message||"HTTP "+r.status),{say:r.status===400&&j&&j.code==="P0001",changed:j&&j.message==="CHANGED"?1:0});return j},
 sum=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(16)},
 once=(k,b)=>{let n=S.get(k,null);if(!n){n=rnd().slice(0,24);S.set(k,n)}return n+"-"+sum(JSON.stringify(b))}; /* sending the same form twice, for example after a lost connection, makes one ticket */
-let LAST=null,lastAt=0,stq=null;
-const state=()=>LAST&&Date.now()-lastAt<900?Promise.resolve(LAST):stq||(stq=sb("eq_portal_state",{}).then(x=>{LAST=x;lastAt=Date.now();return x}).finally(()=>{stq=null})),
+let LAST=null,lastAt=0,okAt=0,bad=0,stq=null;
+const state=()=>LAST&&Date.now()-lastAt<900?Promise.resolve(LAST):stq||(stq=sb("eq_portal_state",{}).then(x=>{LAST=x;lastAt=okAt=Date.now();bad=0;return x},e=>{bad=1;throw e}).finally(()=>{stq=null})),
 sendFile=async(path,f)=>{for(let i=0;;i++)try{const r=await fetch(SB_URL+"/storage/v1/object/equicom-files/"+path,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":f.type||"application/octet-stream"},body:f});if(!r.ok&&!i)throw 0;return}catch(e){if(i)throw e;await wait(1200)}};
 const REMOTE={list:()=>state().then(x=>x.tickets,e=>{if(LAST)return LAST.tickets;throw e}),
 get:async no=>{lastAt=0;return(await state()).tickets.find(x=>x.no===no)||null},
@@ -748,7 +748,7 @@ NOTE=DEMO?'<div class="banner banner--info" role="region" aria-label="Notice">'+
 NAV=[["home","Overview"],["create","Create ticket"],["track","My tickets"],["call","Video support"],["kb","Knowledge base"]],MB=[["home","Home","home"],["track","Tickets","list"],["create","Create","plus"],["call","Support","headset"],["kb","Help","book"]],TITLE={home:"Overview",create:"Create ticket",track:"My tickets",call:"Video support",kb:"Knowledge base",profile:"Profile"},
 nb=(v,[k,l,i],c)=>`<button data-a="nv" data-v="${k}"${v===k?' aria-current="page"':""}>${ic(i,c)}<span>${l}</span></button>`,
 shell=(v,h)=>`<button class="skip" data-a="skip">Skip to main content</button><div class="mn v-${v}">${h}</div><nav class="bottom-nav" aria-label="Primary">${MB.map(n=>nb(v,n,24)).join("")}</nav>`;
-const pageHead=(t,d)=>`<div class="page-head"><h1 class="page-title" id="pgh">${t}</h1>${d?`<p class="page-desc">${d}</p>`:""}</div>`,
+const pageHead=(t,d)=>`<div class="page-head"><h1 class="page-title" id="pgh">${t}</h1>${d?`<p class="page-desc">${d}</p>`:""}${!DEMO&&(t==="My tickets"||t==="Video support")?'<p class="av-s" data-net hidden></p>':""}</div>`,
 mainOpen=c=>`<main class="w${c?" "+c:""}" id="main" tabindex="-1" aria-labelledby="pgh">`,
 emptyState=(i,t,x)=>`<div class="empty"><span class="empty-ico">${ic(i,24)}</span><p class="empty-text">${t}</p>${x||""}</div>`,
 statTile=(s,n)=>`<div class="stat stat--${s}"><dt class="stat-k">${ic(BI[s],16)}${ST[s][0]}</dt><dd class="stat-n">${n}</dd></div>`,
@@ -757,7 +757,7 @@ ticketRow=(x,a)=>{const la=x.log[x.log.length-1].at;return`<button class="trow" 
 /* ---------- IT support availability: staff press Available in the Service Desk; their entry in ec_avail counts for 2 minutes after its last refresh ---------- */
 const AV_TTL=120000;let AVN=null;
 const avLocal=()=>{try{const o=JSON.parse(localStorage.getItem("ec_avail")||"{}");return Object.values(o&&typeof o==="object"?o:{}).filter(v=>v&&Date.now()-v.at<AV_TTL).length}catch(e){return 0}},
-paintAv=()=>{document.querySelectorAll("[data-av]").forEach(el=>{const u=AVN===null,t=u?"":AVN>1?AVN+" IT specialists are available now":AVN===1?"An IT specialist is available now":"No IT specialists available right now",c="av-s "+(u?"un":AVN>0?"on":"off");if(el.className!==c)el.className=c;if(el.textContent!==t)el.textContent=t;el.hidden=u});document.querySelectorAll("[data-avh]").forEach(el=>{el.hidden=AVN!==0})},
+paintAv=()=>{document.querySelectorAll("[data-net]").forEach(el=>{const t=!okAt?(bad?"No connection. Trying again…":""):(bad?"No connection. Last updated ":"Connected · Updated ")+new Date(okAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),c="av-s "+(bad?"off":"on");if(el.className!==c)el.className=c;if(el.textContent!==t)el.textContent=t;el.hidden=!t});document.querySelectorAll("[data-av]").forEach(el=>{const u=AVN===null,t=u?"":AVN>1?AVN+" IT specialists are available now":AVN===1?"An IT specialist is available now":"No IT specialists available right now",c="av-s "+(u?"un":AVN>0?"on":"off");if(el.className!==c)el.className=c;if(el.textContent!==t)el.textContent=t;el.hidden=u});document.querySelectorAll("[data-avh]").forEach(el=>{el.hidden=AVN!==0})},
 avLoad=async()=>{if(DEMO){AVN=avLocal();return paintAv()}
 try{const x=await state();AVN=+x.count||0}catch(e){AVN=null;return paintAv()}paintAv();if(!agreed||!drawn)return;
 /* support changed something since this page was drawn */
@@ -959,7 +959,7 @@ if(e.key==="ec_t"||e.key===null){lc=null;if(["home","track"].includes(cur()))ren
 if(e.key==="ec_calls"||e.key===null){const q=$("#cq");if(q)q.outerHTML=reqList()}});
 addEventListener("popstate",e=>{if(rv==="track"&&cur()==="track"){sel=e.state&&e.state.t||null;render()}});
 addEventListener("storage",e=>{if(e.key==="ec_avail"||e.key===null){if(DEMO)AVN=avLocal();paintAv()}});
-setInterval(()=>{if(DEMO||!document.hidden)avLoad()},DEMO?15000:8000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)avLoad()});addEventListener("online",()=>{if(DEMO)avLoad();else render()});
+setInterval(()=>{if(DEMO||!document.hidden)avLoad()},DEMO?15000:5000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(!DEMO)lastAt=0;avLoad()}});addEventListener("online",()=>{if(DEMO)avLoad();else render()});
 addEventListener("hashchange",()=>render());
 addEventListener("online",syncOnline);addEventListener("offline",syncOnline);
 render();

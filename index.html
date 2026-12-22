@@ -726,6 +726,14 @@ textarea.in { min-height: 140px; resize: vertical; }
 .c-more[open] { padding-bottom: var(--s-4); }
 .c-ch { color: var(--link); font-weight: 600; }
 @media (max-width: 480px) { .c-acts .btn { width: 100%; } }
+.ex-b { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-5); padding: var(--s-3) var(--s-4); border: 1px dashed var(--gold-500, #B8860B); border-radius: var(--r-2); background: var(--surface, #fff); font-size: var(--fs-14); }
+.ex-b p { flex: 1; min-width: min(220px, 100%); margin: 0; }
+.ex-s { margin: var(--s-4) 0 0; text-align: center; }
+.link--del { min-height: 44px; }
+.card + .card:has(.link--del) { margin-top: var(--s-4); }
+.kb-a { border-top: 1px solid var(--line); }
+.kb-a summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 600; }
+.kb-a ol { margin: 0 0 var(--s-2); padding-left: 22px; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -913,6 +921,20 @@ async create(p){const{blob,...b}=p;S.put("ec_key",pkey());const r=await sb("eq_p
 if(r.upload&&blob)try{await sendFile(r.upload,blob);await sb("eq_portal_file_done",{p_no:t.no})}catch(e){t.fileFail=1}lastAt=0;return t},
 setStatus:(no,s)=>sb("eq_portal_cancel",{p_no:no}).finally(()=>{lastAt=0}),
 async call(p){S.put("ec_key",pkey());await sb("eq_portal_call",{p_call:{...p,rid:once("ec_crid",p)}});S.set("ec_crid",null);lastAt=0;return{ok:true}}};
+/* ---------- Examples: kept only in this browser. They are never sent to support, and each one can be deleted. ---------- */
+const exG=()=>{const x=DEMO?null:S.get("ec_ex",null);return x&&[x.t,x.c,x.k].every(Array.isArray)&&(x.t.length||x.c.length||x.k.length||x.p)?x:null},exT=()=>{const x=exG();return x?x.t:[]},exC=()=>{const x=exG();return x?x.c:[]},
+exMake=()=>{const M=1440,t=(q,desc,loc,device,log)=>{const k=mk(q,desc,loc,log);delete k.demo;return{...k,no:k.no.slice(0,-4)+"9"+String(q).padStart(3,"0"),name:"Sample User",mobile:"",device,ex:1}};
+return{p:1,k:[0,1,2,3],t:[t(1,"The computer restarts by itself every few minutes.","Finance, 3F","Desktop computer",[["pending",M+40,"Ticket received"]]),t(2,"Cannot connect to the office Wi-Fi.","HR Office, 2F","Laptop",[["pending",M+300,"Ticket received"],["ongoing",M+260,"An engineer is checking your connection"]]),t(3,"Some keyboard keys do not work.","Admin, 1F","Desktop computer",[["pending",3*M,"Ticket received"],["ongoing",3*M-30,"Bringing a replacement keyboard"],["completed",3*M-110,"Keyboard replaced and tested"]]),t(4,"Install design software.","Branch office","Laptop",[["pending",5*M,"Ticket received"],["cancelled",5*M-60,"Cancelled by requester"]])],
+c:[["waiting",M+90],["called",2*M],["closed",4*M]].map(([status,a],i)=>({id:"ex"+i,status,at:ago(a),ex:1}))}},
+exCut=f=>{const x=exG();if(x){f(x);S.set("ec_ex",exLeft(x)?x:null)}lc=null;render()},exLeft=x=>x.t.length||x.c.length||x.k.length||x.p,
+exBar=()=>exG()&&["home","track","call","profile","kb"].includes(cur())?`<div class="ex-b"><p><b>Examples are showing.</b> Only you see them, in this browser. Support does not receive them.</p><button type="button" class="btn btn--secondary" data-a="exall">Delete all examples</button></div>`:"",
+exDel=(k,v,l)=>`<button type="button" class="link link--del" data-a="exd" data-k="${k}" data-v="${esc(v)}" aria-label="Delete example: ${esc(l)}">Delete</button>`,
+KBX=[["The Wi-Fi does not connect",["Turn Wi-Fi off, wait 10 seconds, then turn it on again.","Move closer to the Wi-Fi router.","Restart the computer.","Still not working? Create a ticket and say which room you are in."]],["The printer does not print",["Check that the printer is on and has paper.","Look for a paper jam or a message on its screen.","Turn the printer off and on again.","Still not working? Create a ticket with the message you see."]],["The computer is very slow",["Close the programs you are not using.","Restart the computer.","Check that there is free space on the drive.","Still slow? Create a ticket and say when it started."]],["You forgot your password",["Check that Caps Lock is off, then try once more.","Do not send your password to anyone, even support.","Create a ticket and ask for a password reset."]]],
+exKb=()=>{const x=exG();return x&&x.k.length?`<section class="card" aria-labelledby="kx-h"><h2 class="card-title" id="kx-h">Example help articles</h2>${x.k.map(i=>`<details class="kb-a"><summary>${KBX[i][0]}</summary><ol>${KBX[i][1].map(s=>`<li>${s}</li>`).join("")}</ol>${exDel("k",i,KBX[i][0])}</details>`).join("")}</section>`:""},
+exPf=()=>{const x=exG();return x&&x.p?`<section class="card" aria-labelledby="px-h"><h2 class="card-title" id="px-h">Example of saved details</h2><p class="hint">These are not used in your tickets.</p><dl class="kv">${[["Full name","Maria Santos"],["Mobile number","+63 9000000001"],["Email address","maria@example.com"],["Last location","Finance, 3F"]].map(([l,v])=>`<div class="kv-row"><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>${exDel("p","","saved details")}</section>`:""};
+if(!DEMO){const L0=REMOTE.list,G0=REMOTE.get,C0=REMOTE.setStatus;
+REMOTE.list=async()=>[...await L0(),...exT()];REMOTE.get=async no=>exT().find(x=>x.no===no)||G0(no);
+REMOTE.setStatus=async(no,s,n)=>{const x=exG(),k=x&&x.t.find(y=>y.no===no);if(!k)return C0(no,s);k.status=s;k.log.push({s,at:new Date().toISOString(),n});S.set("ec_ex",x);return k}}
 const API=DEMO?DEMO_API:REMOTE;
 const NOSAVE="This browser’s storage is full or blocked, so nothing was sent. Your answers are still here.";
 let lc=null;const _l=API.list.bind(API),_c=API.create.bind(API),_s=API.setStatus.bind(API);
@@ -948,7 +970,7 @@ NAV=[["home","Overview"],["create","Create ticket"],["track","My tickets"],["cal
 nb=(v,[k,l,i],c)=>`<button data-a="nv" data-v="${k}"${v===k?' aria-current="page"':""}>${ic(i,c)}<span>${l}</span></button>`,
 shell=(v,h)=>`<button class="skip" data-a="skip">Skip to main content</button><div class="mn v-${v}">${h}</div><nav class="bottom-nav" aria-label="Primary">${MB.map(n=>nb(v,n,24)).join("")}</nav>`;
 const pageHead=(t,d)=>`<div class="page-head"><h1 class="page-title" id="pgh">${t}</h1>${d?`<p class="page-desc">${d}</p>`:""}${!DEMO&&(t==="My tickets"||t==="Video support")?'<p class="av-s" data-net hidden></p>':""}</div>`,
-mainOpen=c=>`<main class="w${c?" "+c:""}" id="main" tabindex="-1" aria-labelledby="pgh">`,
+mainOpen=c=>`<main class="w${c?" "+c:""}" id="main" tabindex="-1" aria-labelledby="pgh">${exBar()}`,
 emptyState=(i,t,x)=>`<div class="empty"><span class="empty-ico">${ic(i,24)}</span><p class="empty-text">${t}</p>${x||""}</div>`,
 statTile=(s,n)=>`<div class="stat stat--${s}"><dt class="stat-k">${ic(BI[s],16)}${ST[s][0]}</dt><dd class="stat-n">${n}</dd></div>`,
 ticketRow=(x,a)=>{const la=x.log[x.log.length-1].at;return`<button class="trow" data-a="${a}" data-v="${esc(x.no)}"><span class="trow-main"><span class="trow-top"><span class="trow-id">${esc(tid(x.no))}</span>${badge(x.status)}</span><span class="trow-desc">${esc(x.desc)}</span></span><span class="trow-meta"><span><span class="trow-k">Submitted</span> ${stamp(x.created)}</span>${la!==x.created?`<span><span class="trow-k">Last update</span> ${stamp(la)}</span>`:""}</span><span class="trow-go" aria-hidden="true">${ic("next",18)}</span></button>`};
@@ -961,7 +983,7 @@ avLoad=async()=>{if(DEMO){AVN=avLocal();return paintAv()}
 try{const x=await state();AVN=+x.count||0;if(LIVE!==false&&cur()==="call")try{const v=await sb("eq_portal_ice",{});LIVE=true;AVN=+v.free||0}catch(z){if(z.none)LIVE=false}}catch(e){AVN=null;return paintAv()}paintAv();if(!agreed||!drawn)return;
 /* support changed something since this page was drawn */
 const t=JSON.stringify(LAST.tickets),c=JSON.stringify(LAST.calls);
-if(t!==drawn.t){drawn.t=t;lc=null;if(["home","track"].includes(cur()))render();else{TK=LAST.tickets;paintBell()}}
+if(t!==drawn.t){drawn.t=t;lc=null;if(["home","track"].includes(cur()))render();else{TK=[...LAST.tickets,...exT()];paintBell()}}
 if(c!==drawn.c){drawn.c=c;const q=$("#cq");if(q)q.outerHTML=reqList()}};let drawn=null;
 
 /* ---------- Views ---------- */
@@ -971,12 +993,12 @@ way=(i,h,p,v,x)=>`<button class="way" data-a="nav" data-v="${v}"><span class="wa
 return hdr("Overview")+mainOpen("w--wide")+pageHead(`${greet()}${first()?", "+esc(first()):""}`,"How can we help you today?")+`
 <div class="start"><section class="start-main" aria-labelledby="st-h"><h2 class="start-title" id="st-h">Something not working?</h2><p class="start-text">Tell us what’s wrong and we’ll send it to the IT team.</p><button class="btn btn--gold" data-a="nav" data-v="create">Create a ticket</button></section><div class="start-more">${way("cam",DEMO?"Request a video call":"Call IT support",DEMO?"Ask an IT specialist to call you back.":"Talk by video or voice, or ask for a call back.","call",'<span class="av-s" data-av></span>')}${way("search","Find a ticket","Look one up by number or by words.","track")}</div></div>
 <div class="home-grid"><section class="card requests" aria-labelledby="rq-h"><div class="card-head"><h2 class="card-title" id="rq-h">Your requests</h2><button class="link" data-a="nav" data-v="track">View all tickets${ic("next",16)}</button></div><dl class="stats">${statTile("pending",c("pending"))}${statTile("ongoing",c("ongoing"))}${statTile("completed",c("completed"))}</dl>
-${t.length?`<div class="tlist">${t.slice(0,5).map(x=>ticketRow(x,"trk")).join("")}</div>`:emptyState("list","You haven’t created a ticket yet. When you do, its progress shows here.")}</section>
+${t.length?`<div class="tlist">${t.slice(0,5).map(x=>ticketRow(x,"trk")).join("")}</div>`:emptyState("list","You haven’t created a ticket yet. When you do, its progress shows here.",DEMO||exG()?"":'<button class="btn btn--secondary" data-a="exs">Show examples</button>')}</section>
 <aside class="card support" aria-labelledby="sp-h"><h2 class="support-title" id="sp-h">Support hours</h2><div class="support-hours">${ic("clock",20)}<div><b>${nbsp(esc(SUPPORT.hours))}</b><span>${esc(SUPPORT.tz)}</span></div></div><button class="btn btn--secondary btn--block" data-a="nav" data-v="kb">${ic("book",18)}Knowledge base</button></aside></div></main>`}
 
 function profile(){const p=prof(),nm=fullName(),d=(l,v)=>`<div class="kv-row"><dt>${l}</dt><dd>${v?esc(v):'<span class="muted">Not provided</span>'}</dd></div>`;
-return hdr("Profile")+mainOpen()+pageHead("Profile","Your saved details, used to fill in new tickets and call requests.")+`<section class="card" aria-labelledby="pf-h"><div class="profile-head"><span class="avatar avatar--lg" aria-hidden="true">${nm?esc(nm.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase()):ic("user",28)}</span><div><h2 class="card-title" id="pf-h">Your details</h2><p class="hint">Saved in this browser from your last ticket or call request.</p></div></div><dl class="kv">${d("Full name",nm)}${d("Mobile number",p.mobile?"+63 "+p.mobile:"")}${d("Email address",p.email)}${d("Landline",p.phone)}${d("Last location",p.location)}</dl></section></main>`}
-function kb(){return hdr("Knowledge base")+mainOpen()+pageHead("Knowledge base",KB_URL?"Browse help articles for common IT problems.":"")+`<section class="card">${emptyState("book",KB_URL?"Help articles open in a new tab.":"Help articles aren’t available yet. Create a ticket and the IT team will help you.",KB_URL?`<a class="btn btn--primary" href="${esc(KB_URL)}" target="_blank" rel="noopener">Open knowledge base${ic("ext",16)}<span class="vh"> (opens in a new tab)</span></a>`:`<button class="btn btn--primary" data-a="nav" data-v="create">Create a ticket</button>`)}</section></main>`}
+return hdr("Profile")+mainOpen()+pageHead("Profile","Your saved details, used to fill in new tickets and call requests.")+`<section class="card" aria-labelledby="pf-h"><div class="profile-head"><span class="avatar avatar--lg" aria-hidden="true">${nm?esc(nm.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase()):ic("user",28)}</span><div><h2 class="card-title" id="pf-h">Your details</h2><p class="hint">Saved in this browser from your last ticket or call request.</p></div></div><dl class="kv">${d("Full name",nm)}${d("Mobile number",p.mobile?"+63 "+p.mobile:"")}${d("Email address",p.email)}${d("Landline",p.phone)}${d("Last location",p.location)}</dl></section>${exPf()}</main>`}
+function kb(){return hdr("Knowledge base")+mainOpen()+pageHead("Knowledge base",KB_URL?"Browse help articles for common IT problems.":"")+`<section class="card">${emptyState("book",KB_URL?"Help articles open in a new tab.":"Help articles aren’t available yet. Create a ticket and the IT team will help you.",KB_URL?`<a class="btn btn--primary" href="${esc(KB_URL)}" target="_blank" rel="noopener">Open knowledge base${ic("ext",16)}<span class="vh"> (opens in a new tab)</span></a>`:`<button class="btn btn--primary" data-a="nav" data-v="create">Create a ticket</button>`)}</section>${exKb()}</main>`}
 
 function create(){
 if(doneNo)return done();
@@ -1009,7 +1031,7 @@ return hdr("My tickets")+mainOpen("w--list")+pageHead("My tickets","Track the st
 <div class="chips" role="group" aria-label="Filter by status">${["all","pending","ongoing","completed","cancelled"].map(s=>`<button class="chip" data-a="flt" data-v="${s}" aria-pressed="${flt===s}">${s==="all"?"All":ST[s][0]} <b>${cnt(s)}</b></button>`).join("")}</div>
 ${qs?`<p class="search-note" role="status">Showing ${L.length} ${L.length===1?"ticket":"tickets"} matching “${esc(qs)}”. <button class="link" data-a="clq">Clear search</button></p>`:""}
 ${L.length?`<div class="tlist tlist--boxed">${L.map(x=>ticketRow(x,"open")).join("")}</div>`:`<div class="card">${emptyState("list",qs?"No tickets match your search.":flt==="all"?"You haven’t created a ticket yet.":flt==="ongoing"?"No tickets in progress.":"No "+ST[flt][0].toLowerCase()+" tickets.",flt==="all"&&!qs?`<button class="btn btn--primary" data-a="nav" data-v="create">Create ticket</button>`:"")}</div>`}
-${t.some(x=>x.demo)?`<p class="hint hint--center">Sample tickets are shown so you can preview every status.</p>`:""}</main>`}
+${t.some(x=>x.demo)?`<p class="hint hint--center">Sample tickets are shown so you can preview every status.</p>`:""}${DEMO||exG()?"":'<p class="ex-s"><button class="link" data-a="exs">Show examples</button></p>'}</main>`}
 
 function detail(k){
 const idx=["pending","ongoing","completed"].indexOf(k.status),c=k.status==="cancelled",
@@ -1019,11 +1041,11 @@ return hdr("Ticket details",1)+mainOpen("w--wide")+`<button class="link back-lin
 <section class="plate" aria-label="Ticket summary"><div class="plate-top"><span class="plate-k">Ticket number</span><button class="icon-btn icon-btn--on-dark" data-a="copy" data-v="${esc(tid(k.no))}" aria-label="Copy ticket number">${ic("copy",18)}</button></div><div class="plate-id">${esc(tid(k.no))}</div><div class="plate-row">${badge(k.status)}<span class="plate-note">${ST[k.status][1]}</span></div>${stp}</section>
 <section class="card" aria-labelledby="dt-h"><h2 class="card-title" id="dt-h">Details</h2><dl class="kv">${row("Submitted",stamp(k.created))}${row("Location",esc(k.location))}${k.device?row("Device model",esc(k.device)):""}${k.asset?row("Property number",`<span class="id">${esc(k.asset)}</span>`):""}${row("Description",`<span class="kv-text">${esc(k.desc)}</span>`,1)}${k.file?row("Attachment",`<span class="kv-file">${ic("clip",16)}${esc(k.file.name)}${!DEMO&&!k.file.ok?" (not received)":""}</span>`,1):""}</dl></section></div>
 <section class="card" aria-labelledby="ac-h"><h2 class="card-title" id="ac-h">Activity</h2><ol class="timeline">${k.log.slice().reverse().map(l=>`<li class="tl-item tl-item--${l.s}"><span class="tl-dot" aria-hidden="true">${ic(BI[l.s],14)}</span><div class="tl-body"><div class="tl-top"><b>${ST[l.s][0]}</b><time datetime="${esc(l.at)}">${stamp(l.at)}</time></div><p>${esc(l.n)}</p></div></li>`).join("")}</ol></section></div>
-${k.status==="pending"?`<div id="cx" class="cancel-zone"><button class="btn btn--danger" data-a="cx1">Cancel this ticket</button></div>`:""}
+${k.ex?`<div class="ex-b"><p><b>Example.</b> This is not a real ticket.</p><button type="button" class="btn btn--secondary" data-a="exd" data-k="t" data-v="${esc(k.no)}">Delete example</button></div>`:""}${k.status==="pending"?`<div id="cx" class="cancel-zone"><button class="btn btn--danger" data-a="cx1">Cancel this ticket</button></div>`:""}
 ${DEMO&&SEED&&(k.status==="pending"||k.status==="ongoing")?`<button class="btn btn--secondary" data-a="adv" data-v="${esc(k.no)}">Demo: mark as ${k.status==="pending"?"in progress":"resolved"}</button>`:""}</main>`}
 
-const myCalls=()=>{if(!DEMO)return LAST?LAST.calls:[];const a=S.get("ec_calls",[]);return Array.isArray(a)?a.filter(c=>c&&c.owner&&c.owner===cid()).slice(0,5):[]},
-reqList=()=>`<div id="cq">${myCalls().length?`<section class="card reqs" aria-labelledby="cq-h"><h2 class="card-title" id="cq-h">Your call requests</h2><ul class="reqs-list">${myCalls().map(c=>{const z=CST[c.status]||CST.waiting;return`<li class="reqs-row"><span>Requested ${stamp(c.at)}</span><span class="badge badge--${CST[c.status]?c.status:"waiting"}">${ic(z[1],14)}${z[0]}</span></li>`}).join("")}</ul></section>`:""}</div>`;
+const myCalls=()=>{if(!DEMO)return[...LAST?LAST.calls:[],...exC()];const a=S.get("ec_calls",[]);return Array.isArray(a)?a.filter(c=>c&&c.owner&&c.owner===cid()).slice(0,5):[]},
+reqList=()=>`<div id="cq">${myCalls().length?`<section class="card reqs" aria-labelledby="cq-h"><h2 class="card-title" id="cq-h">Your call requests</h2><ul class="reqs-list">${myCalls().map(c=>{const z=CST[c.status]||CST.waiting;return`<li class="reqs-row"><span>Requested ${stamp(c.at)}</span><span class="badge badge--${CST[c.status]?c.status:"waiting"}">${ic(z[1],14)}${z[0]}</span>${c.ex?exDel("c",c.id,"call request, "+z[0]):""}</li>`}).join("")}</ul></section>`:""}</div>`;
 /* ---------- Live calls on the customer page ---------- */
 let LIVE=null;const callNow=()=>!DEMO&&LIVE&&AVN>0,
 paintLive=()=>{if(DEMO)return;const on=callNow(),d=$("[data-cd]");if(on&&cur()==="call")VC.warm();document.querySelectorAll("[data-lv]").forEach(b=>{if(b.hidden===on)b.hidden=!on;b.disabled=!on});
@@ -1104,6 +1126,9 @@ try{await API.call({name:n,mobile:m,email:em,device:val("c_device"),asset:val("c
 catch(x){toast(x.storage?NOSAVE:x.say?x.message:"The call request didn’t go through. Try again.");$("#rb").disabled=false}}
 
 const A={
+exs:()=>{S.set("ec_ex",exMake());lc=null;toast("Examples are showing in every section");render()},
+exall:()=>{sel=null;exCut(x=>{x.t=[];x.c=[];x.k=[];x.p=0});toast("Examples deleted")},
+exd:b=>{const{k,v}=b.dataset;if(k==="t")sel=null;exCut(x=>{if(k==="p")x.p=0;else x[k]=x[k].filter(y=>String(y.no||y.id||y)!==v)});toast("Example deleted")},
 skip:()=>{const m=$("#main");if(m)m.focus()},
 nav:b=>{if(b.dataset.v==="track")qs="";go(b.dataset.v)},
 nv:b=>{sel=null;doneNo=null;if(b.dataset.v==="track")qs="";go(b.dataset.v)},prof:()=>go("profile"),clq:()=>{qs="";render()},nfo:b=>openT(b.dataset.v),
@@ -1151,7 +1176,7 @@ app.inert=!agreed;
 $("#mo").innerHTML=agreed?"":consent();
 if(!agreed){const c=$("#ag");c.onchange=()=>{$("#go").disabled=!c.checked};$("#go").onclick=()=>{agreed=true;try{sessionStorage.setItem("ec_ok","1")}catch(e){}render().then(mainFocus)};$(".md").focus()}
 let h;const f={home,create,track,call:callV,profile,kb}[v];try{TK=await API.list()}catch(e){TK=[]}
-drawn={t:JSON.stringify(TK),c:JSON.stringify(LAST?LAST.calls:[])};
+drawn={t:JSON.stringify(LAST?LAST.tickets:TK),c:JSON.stringify(LAST?LAST.calls:[])};
 try{h=await f()}catch(e){h=hdr("Something went wrong",1)+mainOpen()+`<div class="card"><h1 class="page-title page-title--sm" id="pgh">Something went wrong</h1><p class="page-desc">This page didn’t load. Go back to the overview and try again.</p><div class="form-actions form-actions--center"><button class="btn btn--primary" data-a="nav" data-v="home">Back to overview</button></div></div></main>`}
 if(n!==rt)return;
 const fk=agreed?fkey():null;app.innerHTML=shell(v,h);if(DEMO)AVN=avLocal();paintAv();avLoad();if(after[v])after[v]();syncOnline();
